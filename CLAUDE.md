@@ -63,6 +63,8 @@ draft: true           # 배포 빌드에서 제외 (개발 서버에서는 보�
 
 frontmatter 가 형식에 맞지 않으면 빌드가 실패합니다 (`src/lib/posts.ts`).
 
+블로그 목록의 썸네일은 본문에서 처음 나오는 이미지를 자동으로 씁니다 (1200x630 비율로 가운데가 잘려 보임). 이미지가 없는 글은 회색 칸에 제목이 들어갑니다.
+
 ### 댓글
 
 블로그 글 하단 댓글은 giscus 로, 이 저장소의 GitHub Discussions (`Announcements` 카테고리)에 저장됩니다. 글마다 slug 로 Discussion 을 매핑하므로 **이미 댓글이 달린 글의 파일 이름을 바꾸면 기존 댓글과 연결이 끊깁니다.** 설정값은 `src/components/Comments.tsx` 에 있습니다.
