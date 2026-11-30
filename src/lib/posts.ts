@@ -11,8 +11,17 @@ const frontmatterSchema = z.object({
   draft: z.boolean().default(false),
 });
 
+// 본문에서 처음 나오는 이미지를 글 목록 썸네일로 씀 (코드 블록 안의 이미지 문법은 제외)
+const CODE_BLOCK_PATTERN = /^(```|~~~)[\s\S]*?^\1/gm;
+const IMAGE_PATTERN = /!\[[^\]]*\]\(\s*([^)\s]+)/;
+
+function findFirstImage(content: string): string | undefined {
+  return content.replace(CODE_BLOCK_PATTERN, "").match(IMAGE_PATTERN)?.[1];
+}
+
 export type PostMeta = Omit<z.infer<typeof frontmatterSchema>, "draft"> & {
   slug: string;
+  cover?: string;
 };
 
 export type Post = PostMeta & {
@@ -41,10 +50,13 @@ function parsePost(path: string, raw: string): Post | null {
   const { draft, ...meta } = result.data;
   if (draft && import.meta.env.PROD) return null;
 
+  const content = match ? raw.slice(match[0].length) : raw;
+
   return {
     ...meta,
     slug: toSlug(path),
-    content: match ? raw.slice(match[0].length) : raw,
+    cover: findFirstImage(content),
+    content,
   };
 }
 
