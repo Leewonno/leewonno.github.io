@@ -6,7 +6,7 @@ type PostListProps = {
 }
 
 const THUMBNAIL_CLASS =
-  'aspect-[1200/630] w-28 shrink-0 overflow-hidden rounded-lg bg-code sm:w-60 sm:rounded-xl'
+  'aspect-[1200/630] w-full shrink-0 overflow-hidden rounded-xl bg-code sm:w-60'
 
 export default function PostList({ posts }: PostListProps) {
   if (posts.length === 0) {
@@ -19,7 +19,7 @@ export default function PostList({ posts }: PostListProps) {
         <li key={post.slug}>
           <Link
             to={`/blog/${post.slug}/`}
-            className="group flex items-start gap-4 border-b border-border py-5 sm:gap-6 sm:py-6"
+            className="group flex flex-col gap-4 border-b border-border py-5 sm:flex-row sm:items-start sm:gap-6 sm:py-6"
           >
             {post.cover ? (
               <img
@@ -32,12 +32,12 @@ export default function PostList({ posts }: PostListProps) {
               // 이미지가 없는 글은 같은 크기 칸에 제목을 넣어 목록 줄을 맞춤 (제목이 옆에 있으므로 스크린리더에서는 숨김)
               <div
                 aria-hidden
-                className={`${THUMBNAIL_CLASS} flex items-center justify-center p-2 text-center text-[11px] leading-snug font-semibold text-muted sm:p-4 sm:text-sm`}
+                className={`${THUMBNAIL_CLASS} flex items-center justify-center p-6 text-center text-base leading-snug font-semibold text-muted sm:p-4 sm:text-sm`}
               >
                 <span className="line-clamp-3">{post.title}</span>
               </div>
             )}
-            <div className="min-w-0 flex-1">
+            <div className="min-w-0 sm:flex-1">
               <h3 className="mb-1 text-lg leading-snug font-semibold group-hover:text-accent sm:mb-1.5 sm:text-[19px]">
                 {post.title}
               </h3>
