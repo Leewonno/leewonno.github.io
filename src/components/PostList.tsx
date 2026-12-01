@@ -41,10 +41,8 @@ export default function PostList({ posts }: PostListProps) {
               <h3 className="mb-1 text-lg leading-snug font-semibold group-hover:text-accent sm:mb-1.5 sm:text-[19px]">
                 {post.title}
               </h3>
-              {post.description && (
-                <p className="mb-2 line-clamp-2 text-sm text-muted sm:text-[15px]">
-                  {post.description}
-                </p>
+              {post.excerpt && (
+                <p className="mb-2 text-sm text-muted sm:text-[15px]">{post.excerpt}</p>
               )}
               <time className="text-sm text-muted" dateTime={post.date.toISOString()}>
                 {formatDate(post.date)}

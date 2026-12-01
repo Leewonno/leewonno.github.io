@@ -19,9 +19,33 @@ function findFirstImage(content: string): string | undefined {
   return content.replace(CODE_BLOCK_PATTERN, "").match(IMAGE_PATTERN)?.[1];
 }
 
+// 글 목록에 보여줄 본문 미리보기: 마크다운 문법을 걷어낸 텍스트를 앞에서부터 잘라 씀
+const EXCERPT_LENGTH = 100;
+
+function createExcerpt(content: string): string {
+  const text = content
+    .replace(CODE_BLOCK_PATTERN, "")
+    .replace(/<[^>]+>/g, "") // HTML 태그
+    .replace(/^\s*\|.*$/gm, "") // 표
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, "") // 이미지
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1") // 링크는 텍스트만 남김
+    .replace(/^\s{0,3}(#{1,6}|>+|[-*+]|\d+\.)\s+/gm, "") // 제목, 인용, 목록 기호
+    .replace(/^\s*>\s*$/gm, "") // 빈 인용 줄
+    .replace(/^\s*([-*_])(\s*\1){2,}\s*$/gm, "") // 구분선
+    .replace(/(\*\*|__|\*|~~|`)(.+?)\1/g, "$2") // 강조, 인라인 코드
+    .replace(/\s+/g, " ")
+    .trim();
+
+  // 이모지 같은 서로게이트 쌍이 반으로 잘리지 않도록 코드 포인트 단위로 셈
+  const chars = Array.from(text);
+  if (chars.length <= EXCERPT_LENGTH) return text;
+  return `${chars.slice(0, EXCERPT_LENGTH).join("").trimEnd()}...`;
+}
+
 export type PostMeta = Omit<z.infer<typeof frontmatterSchema>, "draft"> & {
   slug: string;
   cover?: string;
+  excerpt: string;
 };
 
 export type Post = PostMeta & {
@@ -56,6 +80,7 @@ function parsePost(path: string, raw: string): Post | null {
     ...meta,
     slug: toSlug(path),
     cover: findFirstImage(content),
+    excerpt: createExcerpt(content),
     content,
   };
 }
