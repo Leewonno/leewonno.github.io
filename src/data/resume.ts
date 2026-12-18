@@ -117,6 +117,7 @@ export const resume: Resume = {
     },
   ],
   certifications: [
+    { name: '정보처리기사', issuer: '한국산업인력공단', date: '2026.12' },
     { name: 'SQLD', issuer: '한국데이터베이스진흥센터', date: '2025.06' },
     { name: 'DSAC 3급', issuer: '한국생산성본부', date: '2022.07' },
     { name: 'KSTQB CTLB', issuer: '사단법인 케이에스티큐비', date: '2022.03' },
